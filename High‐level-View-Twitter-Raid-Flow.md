@@ -3,6 +3,13 @@
 - **Quest**: A relevant tweet to reply
 - **Leaderboard entry**: A tweet reply with its' metrics
 
+## Tweet Search API Limitaion
+
+- Monthly tweets pull cap of 15k
+- 60 request / 15 minutes
+- Each request max results 100 tweets
+- [Each query criteria max 512 chars](https://docs.x.com/x-api/posts/search/integrate/build-a-query)
+
 ```mermaid
 sequenceDiagram
     autonumber
