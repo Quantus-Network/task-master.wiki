@@ -1,3 +1,8 @@
+## Term
+- **Raid**: A period of time of mission to reply relevant tweets
+- **Quest**: A relevant tweet to reply
+- **Leaderboard entry**: A tweet reply with its' metrics
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -46,8 +51,16 @@ loop Every 24 Hours
     alt Active raid found?
         loop Until no more tweets to query
             TM->>Twitter: Query replies from active raid quests with  (relevant tweets)
-            Twitter->>TM: Returns up to 100 relevant tweets
-            TM->>TM: Store to DB as "Leaderboard Entries"
+            Twitter->>TM: Returns up to 100 tweet replies
+            
+            loop Each tweet replies
+                alt Existing entry?
+                    TM->>TM: Update entry metrics
+                else Not existing entry
+                    TM->>TM: Store to DB as leaderboard entry
+                end
+            end
+
             alt Has more to query?
                 TM->>TM: Delay 15 sec to avoid 60req/15 mins API limit
             else No more to query
