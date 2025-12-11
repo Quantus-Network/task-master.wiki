@@ -14,6 +14,8 @@
 - Each request max results 100 tweets
 - [Each query criteria max 512 chars](https://docs.x.com/x-api/posts/search/integrate/build-a-query)
 
+## Flow
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -62,3 +64,6 @@ loop Every 24 Hours
     end
 end
 ```
+
+## ERD
+<img width="1028" height="763" alt="Raid Program ERD" src="https://github.com/user-attachments/assets/62bb0a0c-c49e-456b-8b58-bd6c162fb2fb" />
