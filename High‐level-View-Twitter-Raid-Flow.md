@@ -66,4 +66,6 @@ end
 ```
 
 ## ERD
+This is the database design of related tables to the raid program
+
 <img width="1028" height="763" alt="Raid Program ERD" src="https://github.com/user-attachments/assets/62bb0a0c-c49e-456b-8b58-bd6c162fb2fb" />
