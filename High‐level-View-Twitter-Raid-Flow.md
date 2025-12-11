@@ -21,47 +21,26 @@ sequenceDiagram
     participant Twitter as Twitter API
     participant TG as Raid TG
     
-note over TM, Twitter: PHASE 1: Finding Targets (Cost: Low)
-loop Every 24 Hours
+note over TM, TG: PHASE 1: Finding Targets (Cost: Low)
+loop Every hour
     TM->>Twitter: GET /2/tweets/search/recent (Query: "(from:<whitelist>[]) Quantum")
     Twitter-->>TM: Returns up to 100 relevant tweets
     TM->>TM: Store to DB as "Relevant Tweets"
-end
-
-note over TM, TM: PHASE 2: Load relevant tweets to current active raid (Cost: Zero)
-loop Every 6 Hours
-    TM->>TM: Check if there is an active raid
-    alt Active raid found?
-        TM->>TM: Fetch "Relevant Tweets" from DB
-        TM->>TM: Load "Relevant Tweets" as quests of active raid
-    else No active raid
-        TM->>TM: End process early
-    end
-end
-
-note over TM, TG: PHASE 3: Forward raid quests to raid TG (Cost: Zero)
-loop Every 6 Hours
     TM->>TM: Check if there is an active raid quest
     alt Active raid found?
-        TM->>TM: Check if there is unforwarded quests 
-        alt Unforwarded quests found?
-            TM->>TM: Fetch unforwareded quests from DB of active raid
-            TM->>TG: Forward found quests to raid telegram group
-            TM->>TM: Mark quests as forwarded
-        else No unforwarded quests
-            TM->>TM: End process early
-        end
+        TM->>TG: Forward found targets to raid telegram group
+        TM->>TM: Mark relevant tweets as raid target of current active raid quest
     else No active raid
         TM->>TM: End process early
     end
 end
 
-note over TM, Twitter: PHASE 4: Update active raid leaderboard (Cost: High)
+note over TM, Twitter: PHASE 2: Update active raid leaderboard (Cost: High)
 loop Every 24 Hours
     TM->>TM: Check if there is an active raid quest
     alt Active raid found?
         loop Until no more tweets to query
-            TM->>Twitter: Query replies from active raid quests with  (relevant tweets)
+            TM->>Twitter: Query replies from raid targets of current raid quests
             Twitter->>TM: Returns up to 100 tweet replies
             
             loop Each tweet replies
