@@ -1,10 +1,14 @@
 ## Term
-- **Raid**: A period of time of mission to reply relevant tweets
-- **Quest**: A relevant tweet to reply
-- **Leaderboard entry**: A tweet reply with its' metrics
+- **Raid Quest**: A period of time of mission to reply relevant tweets going on indefinitely until someone hold the top leaderboard for X hours
+- **Raid Target**: A relevant tweet to be replied by raiders
+- **Leaderboard entry**: A tweet reply with its' metrics + Raid Quest ID + Raid Target ID
+
+## General Idea
+- We can have a raid quest multiple times, for now we will control it manually to either create or end running raid quest.
+- Each raid quest will have multiple raid targets.
+- Each raid quest will have it's own leaderboard, this leaderboard is the result of aggregating leaderboard entries.
 
 ## Tweet Search API Limitaion
-
 - Monthly tweets pull cap of 15k
 - 60 request / 15 minutes
 - Each request max results 100 tweets
